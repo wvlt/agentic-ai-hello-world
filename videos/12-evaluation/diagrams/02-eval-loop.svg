@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1000" height="480" fill="#FFFFFF"/>
+  <text x="500" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#111827">The evaluation loop</text>
+  <text x="500" y="58" text-anchor="middle" font-size="14" fill="#6B7280">Run the suite -> read failures -> fix -> re-run</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 z" fill="#6B7280"/>
+    </marker>
+  </defs>
+
+  <rect x="80" y="120" width="200" height="80" rx="14" fill="#EEF2FF" stroke="#3B82F6" stroke-width="2.5"/>
+  <text x="180" y="155" text-anchor="middle" font-size="14" font-weight="bold" fill="#1D4ED8">1. Run suite</text>
+  <text x="180" y="178" text-anchor="middle" font-size="12" fill="#374151">run_eval(agent)</text>
+
+  <line x1="280" y1="160" x2="330" y2="160" stroke="#6B7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="330" y="120" width="200" height="80" rx="14" fill="#FFF1EE" stroke="#FF3621" stroke-width="2.5"/>
+  <text x="430" y="155" text-anchor="middle" font-size="14" font-weight="bold" fill="#FF3621">2. Scorecard</text>
+  <text x="430" y="178" text-anchor="middle" font-size="12" fill="#374151">pass / fail per case</text>
+
+  <line x1="530" y1="160" x2="580" y2="160" stroke="#6B7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="580" y="120" width="200" height="80" rx="14" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.5"/>
+  <text x="680" y="155" text-anchor="middle" font-size="14" font-weight="bold" fill="#DC2626">3. Pick a fail</text>
+  <text x="680" y="178" text-anchor="middle" font-size="12" fill="#374151">read answer + checks</text>
+
+  <line x1="680" y1="200" x2="680" y2="250" stroke="#6B7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="580" y="250" width="200" height="80" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/>
+  <text x="680" y="285" text-anchor="middle" font-size="14" font-weight="bold" fill="#047857">4. Fix</text>
+  <text x="680" y="308" text-anchor="middle" font-size="12" fill="#374151">prompt / tool / guardrail</text>
+
+  <line x1="580" y1="290" x2="280" y2="290" stroke="#6B7280" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="280" y1="290" x2="280" y2="200" stroke="#6B7280" stroke-width="2"/>
+  <line x1="280" y1="200" x2="180" y2="200" stroke="#6B7280" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="430" y="310" text-anchor="middle" font-size="12" fill="#6B7280">loop until pass rate is good enough</text>
+
+  <rect x="80" y="360" width="840" height="90" rx="12" fill="#F9FAFB" stroke="#D1D5DB"/>
+  <text x="100" y="388" font-size="13" font-weight="bold" fill="#111827">Tips</text>
+  <text x="100" y="412" font-size="12" fill="#374151">- Fix one failure at a time; re-run the whole suite (regressions happen).</text>
+  <text x="100" y="432" font-size="12" fill="#374151">- Use Video 10 traces on failing cases: was it a bad TOOL result or a bad final answer?</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1000" height="520" fill="#FFFFFF"/>
+  <text x="500" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#111827">From notebook to serving endpoint</text>
+  <text x="500" y="60" text-anchor="middle" font-size="14" fill="#6B7280">Shipping is wrapping run_agent in predict(model_input) - then apps call HTTP.</text>
+
+  <!-- notebook -->
+  <rect x="60" y="120" width="240" height="200" rx="14" fill="#F3F4F6" stroke="#6B7280" stroke-width="2.5"/>
+  <rect x="60" y="120" width="240" height="40" rx="14" fill="#6B7280"/>
+  <text x="180" y="146" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">Databricks notebook</text>
+  <text x="180" y="190" text-anchor="middle" font-size="12" fill="#111827">run_agent(question)</text>
+  <text x="180" y="214" text-anchor="middle" font-size="12" fill="#111827">tools + tracing</text>
+  <text x="180" y="238" text-anchor="middle" font-size="12" fill="#111827">eval suite (green)</text>
+  <rect x="90" y="260" width="180" height="44" rx="8" fill="#FFF7ED" stroke="#F59E0B" stroke-width="2"/>
+  <text x="180" y="287" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400E">def predict(df): ...</text>
+
+  <!-- arrow 1 -->
+  <line x1="300" y1="220" x2="380" y2="220" stroke="#9CA3AF" stroke-width="3"/>
+  <polygon points="380,220 368,214 368,226" fill="#9CA3AF"/>
+  <text x="340" y="205" text-anchor="middle" font-size="11" fill="#6B7280">register</text>
+
+  <!-- serving endpoint -->
+  <rect x="380" y="100" width="240" height="240" rx="14" fill="#FFF1EE" stroke="#FF3621" stroke-width="3"/>
+  <text x="500" y="132" text-anchor="middle" font-size="15" font-weight="bold" fill="#FF3621">Model Serving</text>
+  <text x="500" y="156" text-anchor="middle" font-size="13" fill="#111827">endpoint</text>
+  <rect x="410" y="178" width="180" height="56" rx="8" fill="#FFFFFF" stroke="#FF3621" stroke-width="1.5"/>
+  <text x="500" y="202" text-anchor="middle" font-size="11" fill="#374151">POST /invocations</text>
+  <text x="500" y="222" text-anchor="middle" font-size="11" fill="#374151">DataFrame in / out</text>
+  <rect x="410" y="250" width="180" height="56" rx="8" fill="#F9FAFB" stroke="#D1D5DB"/>
+  <text x="500" y="274" text-anchor="middle" font-size="11" fill="#374151">auth + rate limits</text>
+  <text x="500" y="294" text-anchor="middle" font-size="11" fill="#374151">scale + monitor</text>
+
+  <!-- arrow 2 -->
+  <line x1="620" y1="220" x2="700" y2="220" stroke="#9CA3AF" stroke-width="3"/>
+  <polygon points="700,220 688,214 688,226" fill="#9CA3AF"/>
+  <text x="660" y="205" text-anchor="middle" font-size="11" fill="#6B7280">HTTPS</text>
+
+  <!-- app -->
+  <rect x="700" y="120" width="240" height="200" rx="14" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/>
+  <text x="820" y="156" text-anchor="middle" font-size="14" font-weight="bold" fill="#047857">Your app</text>
+  <text x="820" y="188" text-anchor="middle" font-size="12" fill="#111827">web UI, Slack bot,</text>
+  <text x="820" y="210" text-anchor="middle" font-size="12" fill="#111827">job, another notebook</text>
+  <rect x="730" y="232" width="180" height="40" rx="8" fill="#FFFFFF" stroke="#10B981"/>
+  <text x="820" y="257" text-anchor="middle" font-size="11" fill="#374151">calls endpoint URL</text>
+
+  <!-- production layer -->
+  <rect x="120" y="380" width="760" height="100" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2"/>
+  <text x="500" y="410" text-anchor="middle" font-size="14" font-weight="bold" fill="#5B21B6">Production seatbelts travel with the endpoint</text>
+  <text x="500" y="434" text-anchor="middle" font-size="12" fill="#374151">Tracing (Video 10) | Eval gate (Video 12) | Read-only tools + max_steps (Video 09) | UC data (Video 11)</text>
+  <text x="500" y="458" text-anchor="middle" font-size="12" fill="#6B7280">Deploying is not a new brain - it is the same loop behind a stable API.</text>
+</svg>

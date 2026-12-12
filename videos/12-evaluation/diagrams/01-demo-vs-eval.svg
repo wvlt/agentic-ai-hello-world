@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1000" height="520" fill="#FFFFFF"/>
+  <text x="500" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#111827">A demo is not a test</text>
+  <text x="500" y="58" text-anchor="middle" font-size="14" fill="#6B7280">One happy path vs a fixed suite with pass/fail checks</text>
+
+  <!-- Left: demo -->
+  <rect x="40" y="88" width="420" height="380" rx="16" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.5"/>
+  <text x="250" y="120" text-anchor="middle" font-size="18" font-weight="bold" fill="#B45309">Happy-path demo</text>
+  <text x="70" y="155" font-size="13" fill="#374151">You ask the one question you tuned for.</text>
+  <text x="70" y="178" font-size="13" fill="#374151">The answer looks great on stage.</text>
+
+  <rect x="70" y="200" width="360" height="44" rx="10" fill="#FFFFFF" stroke="#D1D5DB"/>
+  <text x="90" y="227" font-size="12" fill="#6B7280">Q:</text>
+  <text x="110" y="227" font-size="12" fill="#111827">15% of customer 42 order total?</text>
+
+  <text x="250" y="270" text-anchor="middle" font-size="28" fill="#10B981">:-)</text>
+  <rect x="70" y="288" width="360" height="50" rx="10" fill="#ECFDF5" stroke="#10B981"/>
+  <text x="90" y="318" font-size="12" fill="#047857">Answer: $37.50 - crowd applauds</text>
+
+  <text x="70" y="370" font-size="12" fill="#6B7280">No score. No record. Tomorrow a new question fails.</text>
+  <text x="70" y="392" font-size="12" fill="#6B7280">You cannot tell if you improved.</text>
+
+  <!-- Right: eval -->
+  <rect x="540" y="88" width="420" height="380" rx="16" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2.5"/>
+  <text x="750" y="120" text-anchor="middle" font-size="18" font-weight="bold" fill="#5B21B6">Evaluation suite</text>
+  <text x="570" y="155" font-size="13" fill="#374151">Same 10 questions every run.</text>
+  <text x="570" y="178" font-size="13" fill="#374151">Each case: must_include + optional forbidden.</text>
+
+  <rect x="570" y="198" width="360" height="200" rx="10" fill="#FFFFFF" stroke="#D1D5DB"/>
+  <text x="590" y="222" font-size="11" font-weight="bold" fill="#6B7280">#  CASE                    RESULT</text>
+  <line x1="580" y1="230" x2="920" y2="230" stroke="#E5E7EB"/>
+  <text x="590" y="252" font-size="11" fill="#111827">01 15% of cust 42         </text>
+  <text x="870" y="252" font-size="11" font-weight="bold" fill="#10B981">PASS</text>
+  <text x="590" y="274" font-size="11" fill="#111827">02 Bob total              </text>
+  <text x="870" y="274" font-size="11" font-weight="bold" fill="#10B981">PASS</text>
+  <text x="590" y="296" font-size="11" fill="#111827">03 unknown cust 99        </text>
+  <text x="870" y="296" font-size="11" font-weight="bold" fill="#DC2626">FAIL</text>
+  <text x="590" y="318" font-size="11" fill="#6B7280">...</text>
+  <text x="590" y="350" font-size="11" fill="#111827">10 compare 42 vs 7        </text>
+  <text x="870" y="350" font-size="11" font-weight="bold" fill="#10B981">PASS</text>
+  <text x="590" y="378" font-size="12" font-weight="bold" fill="#111827">Pass rate: 8/10 (80%)</text>
+
+  <text x="570" y="430" font-size="12" fill="#6B7280">Re-run after every prompt or tool change.</text>
+  <text x="570" y="452" font-size="12" fill="#6B7280">The number tells you if you actually got better.</text>
+
+  <!-- arrow between -->
+  <text x="500" y="300" text-anchor="middle" font-size="24" fill="#9CA3AF">vs</text>
+</svg>

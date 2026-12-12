@@ -40,6 +40,6 @@ A beginner video series - 13 short videos, one idea each - lives in [`videos/`](
 * Start here: [videos/README.md](videos/README.md)
 * The full plan and topic coverage: [videos/course-map.md](videos/course-map.md)
 * Video 01: [What is an AI agent? + your first LLM call](videos/01-what-is-an-agent/README.md)
-* Latest: [Video 10 - Seeing inside the agent](videos/10-tracing/README.md) (MLflow tracing)
+* Latest: [Video 13 - From script to product](videos/13-to-production/README.md) — **series complete** (13/13)
 
 The Step 1-6 notebooks above remain as the compact reference version of the course.

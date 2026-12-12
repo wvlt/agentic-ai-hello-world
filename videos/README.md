@@ -66,4 +66,8 @@ Every video folder has the same shape:
 | 08 [The agent loop](08-agent-loop/README.md) | Ready |
 | 09 [Keeping agents safe](09-safe-agents/README.md) | Ready |
 | 10 [Seeing inside the agent](10-tracing/README.md) | Ready |
-| 11-13 | Planned (see [course-map.md](course-map.md)) |
+| 11 [Agents on real data](11-real-data/README.md) | Ready |
+| 12 [Is my agent any good?](12-evaluation/README.md) | Ready |
+| 13 [From script to product](13-to-production/README.md) | Ready |
+
+**Series complete (13/13).** Part 2 topics (multi-agent, long-term memory, advanced guardrails, scale) stay in [course-map.md](course-map.md).

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1000" height="620" fill="#FFFFFF"/>
+  <text x="500" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#111827">Same loop - frameworks add structure around it</text>
+  <text x="500" y="60" text-anchor="middle" font-size="14" fill="#6B7280">You already wrote the brain. Frameworks wrap state, graphs, and deploy helpers.</text>
+
+  <!-- center loop -->
+  <rect x="300" y="200" width="400" height="220" rx="18" fill="#FFF7ED" stroke="#F59E0B" stroke-width="4"/>
+  <text x="500" y="232" text-anchor="middle" font-size="16" font-weight="bold" fill="#111827">Your hand-rolled agent loop</text>
+  <text x="500" y="258" text-anchor="middle" font-size="13" fill="#374151">messages list + LLM call + tool dispatch</text>
+  <text x="500" y="286" text-anchor="middle" font-size="13" fill="#374151">repeat until no tool_calls or max_steps</text>
+
+  <rect x="340" y="310" width="120" height="44" rx="10" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="2"/>
+  <text x="400" y="338" text-anchor="middle" font-size="12" fill="#111827">LLM</text>
+  <text x="460" y="338" font-size="16" fill="#6B7280">-&gt;</text>
+  <rect x="480" y="310" width="120" height="44" rx="10" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="2"/>
+  <text x="540" y="338" text-anchor="middle" font-size="12" fill="#111827">TOOLS</text>
+  <text x="600" y="338" font-size="16" fill="#6B7280">-&gt;</text>
+  <text x="640" y="338" font-size="12" fill="#6B7280">loop</text>
+
+  <rect x="360" y="372" width="280" height="32" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="500" y="393" text-anchor="middle" font-size="11" fill="#92400E">~40 lines of plain Python (Video 08)</text>
+
+  <!-- framework boxes around -->
+  <rect x="40" y="100" width="220" height="100" rx="12" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2.5"/>
+  <text x="150" y="128" text-anchor="middle" font-size="14" font-weight="bold" fill="#5B21B6">LangGraph</text>
+  <text x="150" y="152" text-anchor="middle" font-size="11" fill="#374151">state graph, nodes, edges</text>
+  <text x="150" y="172" text-anchor="middle" font-size="11" fill="#374151">checkpointing</text>
+  <line x1="260" y1="170" x2="300" y2="250" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="740" y="100" width="220" height="100" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2.5"/>
+  <text x="850" y="128" text-anchor="middle" font-size="14" font-weight="bold" fill="#1D4ED8">OpenAI Agents SDK</text>
+  <text x="850" y="152" text-anchor="middle" font-size="11" fill="#374151">agent object, handoffs</text>
+  <text x="850" y="172" text-anchor="middle" font-size="11" fill="#374151">built-in runner loop</text>
+  <line x1="740" y1="170" x2="700" y2="250" stroke="#3B82F6" stroke-width="2"/>
+
+  <rect x="40" y="420" width="220" height="100" rx="12" fill="#FFF1EE" stroke="#FF3621" stroke-width="2.5"/>
+  <text x="150" y="448" text-anchor="middle" font-size="13" font-weight="bold" fill="#FF3621">Mosaic AI Agent</text>
+  <text x="150" y="468" text-anchor="middle" font-size="13" font-weight="bold" fill="#FF3621">Framework</text>
+  <text x="150" y="492" text-anchor="middle" font-size="11" fill="#374151">UC tools, deploy hooks</text>
+  <text x="150" y="512" text-anchor="middle" font-size="11" fill="#374151">eval + tracing integration</text>
+  <line x1="260" y1="450" x2="320" y2="380" stroke="#FF3621" stroke-width="2"/>
+
+  <rect x="740" y="420" width="220" height="100" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/>
+  <text x="850" y="448" text-anchor="middle" font-size="14" font-weight="bold" fill="#047857">Your notebook</text>
+  <text x="850" y="472" text-anchor="middle" font-size="11" fill="#374151">no framework required</text>
+  <text x="850" y="492" text-anchor="middle" font-size="11" fill="#374151">full control, full clarity</text>
+  <line x1="740" y1="450" x2="680" y2="380" stroke="#10B981" stroke-width="2"/>
+
+  <rect x="200" y="540" width="600" height="56" rx="12" fill="#F9FAFB" stroke="#D1D5DB" stroke-width="2"/>
+  <text x="500" y="565" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">None of these replace the loop - they package it</text>
+  <text x="500" y="584" text-anchor="middle" font-size="12" fill="#6B7280">Learn the loop first; pick a framework when repetition or team scale demands it.</text>
+
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#8B5CF6"/>
+    </marker>
+  </defs>
+</svg>

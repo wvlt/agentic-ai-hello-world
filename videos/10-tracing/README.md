@@ -48,4 +48,4 @@ Unity Catalog / real tables (Video 11). Evaluation suites (Video 12). Deploying 
 * Autolog wraps the OpenAI-compatible client the same way for Llama and Claude on Databricks - the span tree shape is the same; only the number of tool rounds may differ (Video 08).
 
 ## Next
-Video 11 - Agents on real data (coming soon)
+[Video 11 - Agents on real data](../11-real-data/README.md)

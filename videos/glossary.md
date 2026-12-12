@@ -63,6 +63,14 @@ Every term used in the series, in plain English, and the video that introduces i
 | **Span** | One unit of work in a trace - e.g. an AGENT run, an LLM call, or a TOOL execution. | 10 |
 | **autolog** | `mlflow.openai.autolog()` - automatically creates LLM spans for chat.completions calls. | 10 |
 | **@mlflow.trace** | Decorator that records a Python function (tool or agent loop) as a span. | 10 |
+| **Unity Catalog (UC)** | Databricks governance layer for tables and functions. Agents reach real data via UC tables or UC functions as tools. | 11 |
+| **Retrieval (as a tool)** | A tool that searches docs or knowledge and returns small snippets - instead of stuffing everything into the prompt. | 11 |
+| **Evaluation suite** | A fixed list of questions with pass/fail checks (keywords, numbers, forbidden phrases) you re-run after every change. | 12 |
+| **Pass rate** | Fraction of eval cases the agent passes. Use it to compare prompts and tools - not a one-off demo. | 12 |
+| **LLM-as-judge** | Asking a model to grade another answer (e.g. JSON pass/reason). Useful preview; keyword checks stay the beginner default. | 12 |
+| **Held-out set** | Fresh questions not used while tuning - guards against overfitting the eval suite. | 12 |
+| **Model serving / endpoint** | A deployed URL that runs your agent for apps - not just a notebook cell. | 13 |
+| **Framework** | Library that wraps the same agent loop (state, graphs, deploy helpers). Learn the loop first - then use the framework. | 13 |
 
-## Coming in later videos
-`retrieval` (11) | `evaluation`, `judge` (12) | frameworks & deployment (13)
+## Part 2 (deliberately later)
+Multi-agent orchestration, long-term memory, advanced guardrails, async state, scale/load testing, cost routing - see [course-map.md](course-map.md).

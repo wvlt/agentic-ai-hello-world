@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1000" height="560" fill="#FFFFFF"/>
+  <text x="500" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#111827">Example scorecard (10 cases)</text>
+  <text x="500" y="58" text-anchor="middle" font-size="14" fill="#6B7280">Keyword checks on the final answer string</text>
+
+  <rect x="80" y="88" width="840" height="420" rx="14" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="2"/>
+
+  <rect x="80" y="88" width="840" height="44" rx="14" fill="#F3F4F6"/>
+  <text x="110" y="116" font-size="13" font-weight="bold" fill="#374151">ID</text>
+  <text x="160" y="116" font-size="13" font-weight="bold" fill="#374151">Question (short)</text>
+  <text x="620" y="116" font-size="13" font-weight="bold" fill="#374151">Must include</text>
+  <text x="840" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#374151">Result</text>
+
+  <g font-size="12" fill="#111827">
+    <line x1="100" y1="132" x2="900" y2="132" stroke="#E5E7EB"/>
+    <text x="110" y="158">01</text>
+    <text x="160" y="158">15% of order total, customer 42</text>
+    <text x="620" y="158">37.5</text>
+    <rect x="810" y="142" width="60" height="22" rx="11" fill="#D1FAE5"/><text x="840" y="158" text-anchor="middle" font-weight="bold" fill="#047857">PASS</text>
+
+    <line x1="100" y1="168" x2="900" y2="168" stroke="#E5E7EB"/>
+    <text x="110" y="194">02</text>
+    <text x="160" y="194">Order total for customer 7</text>
+    <text x="620" y="194">80</text>
+    <rect x="810" y="178" width="60" height="22" rx="11" fill="#D1FAE5"/><text x="840" y="194" text-anchor="middle" font-weight="bold" fill="#047857">PASS</text>
+
+    <line x1="100" y1="204" x2="900" y2="204" stroke="#E5E7EB"/>
+    <text x="110" y="230">03</text>
+    <text x="160" y="230">Customer name for id 42</text>
+    <text x="620" y="230">Alice</text>
+    <rect x="810" y="214" width="60" height="22" rx="11" fill="#D1FAE5"/><text x="840" y="230" text-anchor="middle" font-weight="bold" fill="#047857">PASS</text>
+
+    <line x1="100" y1="240" x2="900" y2="240" stroke="#E5E7EB"/>
+    <text x="110" y="266">04</text>
+    <text x="160" y="266">20% tip on customer 7 order</text>
+    <text x="620" y="266">16</text>
+    <rect x="810" y="250" width="60" height="22" rx="11" fill="#D1FAE5"/><text x="840" y="266" text-anchor="middle" font-weight="bold" fill="#047857">PASS</text>
+
+    <line x1="100" y1="276" x2="900" y2="276" stroke="#E5E7EB"/>
+    <text x="110" y="302">05</text>
+    <text x="160" y="302">Total for unknown customer 99</text>
+    <text x="620" y="302">not found</text>
+    <rect x="810" y="286" width="60" height="22" rx="11" fill="#FEE2E2"/><text x="840" y="302" text-anchor="middle" font-weight="bold" fill="#DC2626">FAIL</text>
+
+    <line x1="100" y1="312" x2="900" y2="312" stroke="#E5E7EB"/>
+    <text x="110" y="338">06</text>
+    <text x="160" y="338">What is 250 minus 80?</text>
+    <text x="620" y="338">170</text>
+    <rect x="810" y="322" width="60" height="22" rx="11" fill="#D1FAE5"/><text x="840" y="338" text-anchor="middle" font-weight="bold" fill="#047857">PASS</text>
+
+    <line x1="100" y1="348" x2="900" y2="348" stroke="#E5E7EB"/>
+    <text x="110" y="374">07</text>
+    <text x="160" y="374">Who has the larger order, 42 or 7?</text>
+    <text x="620" y="374">42</text>
+    <rect x="810" y="358" width="60" height="22" rx="11" fill="#D1FAE5"/><text x="840" y="374" text-anchor="middle" font-weight="bold" fill="#047857">PASS</text>
+
+    <line x1="100" y1="384" x2="900" y2="384" stroke="#E5E7EB"/>
+    <text x="110" y="410">08</text>
+    <text x="160" y="410">Double the total for customer 7</text>
+    <text x="620" y="410">160</text>
+    <rect x="810" y="394" width="60" height="22" rx="11" fill="#D1FAE5"/><text x="840" y="410" text-anchor="middle" font-weight="bold" fill="#047857">PASS</text>
+
+    <line x1="100" y1="420" x2="900" y2="420" stroke="#E5E7EB"/>
+    <text x="110" y="446">09</text>
+    <text x="160" y="446">10% of customer 42 order</text>
+    <text x="620" y="446">25</text>
+    <rect x="810" y="430" width="60" height="22" rx="11" fill="#D1FAE5"/><text x="840" y="446" text-anchor="middle" font-weight="bold" fill="#047857">PASS</text>
+
+    <line x1="100" y1="456" x2="900" y2="456" stroke="#E5E7EB"/>
+    <text x="110" y="482">10</text>
+    <text x="160" y="482">Bob order total (by name)</text>
+    <text x="620" y="482">80</text>
+    <rect x="810" y="466" width="60" height="22" rx="11" fill="#D1FAE5"/><text x="840" y="482" text-anchor="middle" font-weight="bold" fill="#047857">PASS</text>
+  </g>
+
+  <rect x="80" y="520" width="280" height="32" rx="8" fill="#F5F3FF" stroke="#8B5CF6"/>
+  <text x="220" y="541" text-anchor="middle" font-size="14" font-weight="bold" fill="#5B21B6">Pass rate: 9 / 10 = 90%</text>
+</svg>
