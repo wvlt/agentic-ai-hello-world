@@ -18,6 +18,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 from curriculum import CURRICULUM, SCHEDULE, START
+from graphic import render_card
 
 AUTHOR_NAME = "wvlt"
 AUTHOR_EMAIL = "amir.charkhi@outlook.com"
@@ -204,17 +205,21 @@ If you skip it: {mistake}
     return out
 
 
-def card_markdown(chunk: dict, mode: str, path_no: int, angle: str, body: str, index: int, total: int) -> str:
+def card_markdown(chunk: dict, mode: str, path_no: int, angle: str, body: str, index: int, total: int, image_name: str) -> str:
     kind = "Core card - read this one" if index == 1 else f"Optional drill {index} of {total} on the same lesson"
     review = ""
     if mode == "review":
         review = "\n**Pass:** review. Same lesson as an earlier day, not a new step on the path.\n"
     return f"""# {chunk['title']}
 
+![{chunk['title']}]({image_name})
+
 **Video {chunk['video']} - {chunk['video_title']}**
 **Lesson {path_no} of {len(CURRICULUM)}** · {kind}
 **Angle:** {angle}
 {review}
+Read the diagram first, then the note under it.
+
 {body}"""
 
 
@@ -232,27 +237,18 @@ def commit(dest: Path, paths: list[str], message: str) -> None:
     subprocess.check_call(["git", "commit", "-m", message], cwd=dest, env=env)
 
 
-def ensure_reader_files(dest: Path) -> None:
-    readme = dest / "README.md"
-    if readme.exists():
-        return
-    readme.write_text(
-        """# Agentic AI flashcards
+READER_README = """# Agentic AI flashcards
 
 Daily reading cards for the [Agentic AI Hello World](https://github.com/wvlt/agentic-ai-hello-world) course.
 
-No build. Open the latest folder in [`days/`](days/) and read **`01-core.md`**. That is the lesson.
+No build. Open the latest folder in [`days/`](days/) and read **`01-core.md`**. The diagram is **`01-core.svg`** beside it, and the note shows that picture at the top. Read the picture first, then the words.
 
-Any other file in that folder is an extra drill on the **same** lesson (another example, a failure, a check-yourself). They are not the next lesson. The path moves forward one chunk per calendar day.
+Any other file in that folder is an extra drill on the **same** lesson (another example, a failure, a check-yourself). Each drill has its own diagram. They are not the next lesson. The path moves forward one chunk per calendar day.
 
-The course repo generates these cards. This repo only stores them.
-""",
-        encoding="utf-8",
-    )
-    workflow = dest / ".github" / "workflows" / "daily-flashcards.yml"
-    workflow.parent.mkdir(parents=True, exist_ok=True)
-    workflow.write_text(
-        """name: Daily flashcards
+The course repo generates these cards. This repo only stores them. The daily job publishes the next day's markdown and diagram SVG together at 08:00 Asia/Singapore.
+"""
+
+READER_WORKFLOW = """name: Daily flashcards
 
 on:
   schedule:
@@ -280,7 +276,7 @@ jobs:
           path: course
           persist-credentials: false
 
-      - name: Publish today's lesson
+      - name: Publish today's lesson and diagram SVG
         working-directory: dest
         env:
           GIT_AUTHOR_NAME: wvlt
@@ -294,10 +290,81 @@ jobs:
       - name: Push
         working-directory: dest
         run: git push origin HEAD:main
-""",
+"""
+
+
+def ensure_reader_files(dest: Path) -> None:
+    readme = dest / "README.md"
+    workflow = dest / ".github" / "workflows" / "daily-flashcards.yml"
+    readme_existed = readme.exists()
+    changed: list[str] = []
+    if not readme_existed or "01-core.svg" not in readme.read_text(encoding="utf-8"):
+        readme.write_text(READER_README, encoding="utf-8")
+        changed.append("README.md")
+    if not workflow.exists() or "diagram SVG" not in workflow.read_text(encoding="utf-8"):
+        workflow.parent.mkdir(parents=True, exist_ok=True)
+        workflow.write_text(READER_WORKFLOW, encoding="utf-8")
+        changed.append(".github/workflows/daily-flashcards.yml")
+    if not changed:
+        return
+    message = (
+        "Point each daily card at its diagram"
+        if readme_existed
+        else "Add a pointer for how to read the daily cards"
+    )
+    commit(dest, changed, message)
+
+
+def _choose(chunk: dict, count: int) -> list[tuple[str, str, str]]:
+    seen = set()
+    chosen = []
+    for slug, angle, body in lenses(chunk):
+        if slug in seen:
+            continue
+        seen.add(slug)
+        chosen.append((slug, angle, body))
+        if len(chosen) >= count:
+            break
+    if len(chosen) < count:
+        raise SystemExit(f"only {len(chosen)} distinct drills available, schedule asked for {count}")
+    return chosen
+
+
+def _card_name(index: int, slug: str) -> str:
+    if index == 1:
+        return "01-core.md"
+    return f"{index:02d}-{slug.split('-', 1)[-1]}.md"
+
+
+def _today_text(on: date, chunk: dict, label: str, path_no: int, total: int) -> str:
+    return f"""# Today ({on.isoformat()})
+
+**{label.title()}** · lesson {path_no} of {len(CURRICULUM)}
+
+![{chunk['title']}](days/{on.isoformat()}/01-core.svg)
+
+[{chunk['title']}](days/{on.isoformat()}/01-core.md)
+
+Video {chunk['video']} - {chunk['video_title']}
+
+{chunk['sentence']}
+
+Read the diagram first, then the note. Extra files in `days/{on.isoformat()}/` are more ways to look at this same lesson ({total - 1} drills), each with its own diagram. Tomorrow moves to the next chunk.
+"""
+
+
+def _write_pair(dest: Path, folder: Path, chunk: dict, mode: str, path_no: int, index: int, total: int, slug: str, angle: str, body: str) -> list[str]:
+    name = _card_name(index, slug)
+    image = name[:-3] + ".svg"
+    (folder / image).write_text(render_card(chunk, angle, body), encoding="utf-8")
+    (folder / name).write_text(
+        card_markdown(chunk, mode, path_no, angle, body, index, total, image),
         encoding="utf-8",
     )
-    commit(dest, ["README.md", ".github/workflows/daily-flashcards.yml"], "Add a pointer for how to read the daily cards")
+    return [
+        (folder / name).relative_to(dest).as_posix(),
+        (folder / image).relative_to(dest).as_posix(),
+    ]
 
 
 def publish(dest: Path, on: date) -> int:
@@ -307,63 +374,41 @@ def publish(dest: Path, on: date) -> int:
     if day_index < 0:
         print(f"{on} is before {START}; nothing to publish")
         return 0
+
+    ensure_reader_files(dest)
     folder = dest / "days" / on.isoformat()
-    if (folder / "01-core.md").exists():
+    chunk, mode, path_no = chunk_for(day_index)
+    count = SCHEDULE[day_index % len(SCHEDULE)]
+    chosen = _choose(chunk, count)
+    total = len(chosen)
+    label = "review" if mode == "review" else "learn"
+    core_md = folder / "01-core.md"
+    core_svg = folder / "01-core.svg"
+    backfill = core_md.exists()
+    already = backfill and core_svg.exists() and "01-core.svg" in core_md.read_text(encoding="utf-8")
+    if already:
         print(f"{on} already published")
         return 0
 
-    ensure_reader_files(dest)
-    chunk, mode, path_no = chunk_for(day_index)
-    count = SCHEDULE[day_index % len(SCHEDULE)]
-    made = lenses(chunk)
-    # Unique slugs, core first, cap at today's count.
-    seen = set()
-    chosen = []
-    for slug, angle, body in made:
-        if slug in seen:
-            continue
-        seen.add(slug)
-        chosen.append((slug, angle, body))
-        if len(chosen) >= count:
-            break
-    if len(chosen) < count:
-        raise SystemExit(f"only {len(chosen)} distinct drills available, schedule asked for {count}")
-
     folder.mkdir(parents=True, exist_ok=True)
-    total = len(chosen)
-    label = "review" if mode == "review" else "learn"
+    written = 0
     for i, (slug, angle, body) in enumerate(chosen, start=1):
-        # Force the core file name so readers can always open 01-core.md.
-        name = "01-core.md" if i == 1 else f"{i:02d}-{slug.split('-', 1)[-1]}.md"
-        path = folder / name
-        path.write_text(
-            card_markdown(chunk, mode, path_no, angle, body, i, total),
-            encoding="utf-8",
-        )
-        rel = path.relative_to(dest).as_posix()
+        name = _card_name(i, slug)
+        md_path = folder / name
+        # A day that already has notes only gains the missing diagrams.
+        # It does not add a second lesson.
+        if backfill and not md_path.exists():
+            continue
+        rels = _write_pair(dest, folder, chunk, mode, path_no, i, total, slug, angle, body)
         message = f"Day {on.isoformat()} · V{chunk['video']} {chunk['title']} · {angle}"
         if i == 1:
             today = dest / "TODAY.md"
-            today.write_text(
-                f"""# Today ({on.isoformat()})
-
-**{label.title()}** · lesson {path_no} of {len(CURRICULUM)}
-
-[{chunk['title']}](days/{on.isoformat()}/01-core.md)
-
-Video {chunk['video']} - {chunk['video_title']}
-
-{chunk['sentence']}
-
-Extra files in `days/{on.isoformat()}/` are more ways to look at this same lesson ({total - 1} drills). Tomorrow moves to the next chunk.
-""",
-                encoding="utf-8",
-            )
-            commit(dest, [rel, "TODAY.md"], message)
-        else:
-            commit(dest, [rel], message)
+            today.write_text(_today_text(on, chunk, label, path_no, total), encoding="utf-8")
+            rels.append("TODAY.md")
+        commit(dest, rels, message)
         print("committed", message)
-    return total
+        written += 1
+    return written
 
 
 def main() -> None:
