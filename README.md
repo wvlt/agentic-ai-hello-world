@@ -41,5 +41,6 @@ A beginner video series - 13 short videos, one idea each - lives in [`videos/`](
 * The full plan and topic coverage: [videos/course-map.md](videos/course-map.md)
 * Video 01: [What is an AI agent? + your first LLM call](videos/01-what-is-an-agent/README.md)
 * Latest: [Video 13 - From script to product](videos/13-to-production/README.md) — **series complete** (13/13)
+* Daily reading cards (one lesson a day, no build): [wvlt/agentic-ai-flashcards](https://github.com/wvlt/agentic-ai-flashcards)
 
 The Step 1-6 notebooks above remain as the compact reference version of the course.
