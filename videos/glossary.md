@@ -59,5 +59,10 @@ Every term used in the series, in plain English, and the video that introduces i
 | **Repeat detector** | Fingerprint tool name + arguments; stop if the same call repeats beyond a limit. | 09 |
 | **Token / time budget** | Cap total tokens or wall-clock seconds across the whole agent run, not just one call. | 09 |
 
+| **Trace** | A tree of spans for one agent run: inputs, outputs, and timing for each step. | 10 |
+| **Span** | One unit of work in a trace - e.g. an AGENT run, an LLM call, or a TOOL execution. | 10 |
+| **autolog** | `mlflow.openai.autolog()` - automatically creates LLM spans for chat.completions calls. | 10 |
+| **@mlflow.trace** | Decorator that records a Python function (tool or agent loop) as a span. | 10 |
+
 ## Coming in later videos
-`trace`, `span` (10) | `retrieval` (11) | `evaluation`, `judge` (12) | frameworks & deployment (13)
+`retrieval` (11) | `evaluation`, `judge` (12) | frameworks & deployment (13)

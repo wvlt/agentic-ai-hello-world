@@ -65,4 +65,5 @@ Every video folder has the same shape:
 | 07 [The golden rules of tools](07-tool-rules/README.md) | Ready |
 | 08 [The agent loop](08-agent-loop/README.md) | Ready |
 | 09 [Keeping agents safe](09-safe-agents/README.md) | Ready |
-| 10-13 | Planned (see [course-map.md](course-map.md)) |
+| 10 [Seeing inside the agent](10-tracing/README.md) | Ready |
+| 11-13 | Planned (see [course-map.md](course-map.md)) |

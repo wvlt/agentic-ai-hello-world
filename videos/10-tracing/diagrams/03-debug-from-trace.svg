@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1000" height="520" fill="#FFFFFF"/>
+  <text x="500" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#111827">Debug from a trace</text>
+  <text x="500" y="58" text-anchor="middle" font-size="14" fill="#6B7280">Wrong answer: "15% of $250 is $1,037.50"</text>
+
+  <!-- Steps -->
+  <rect x="40" y="90" width="280" height="300" rx="16" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2.5"/>
+  <circle cx="80" cy="130" r="18" fill="#3B82F6"/>
+  <text x="80" y="136" text-anchor="middle" font-size="14" font-weight="bold" fill="#FFFFFF">1</text>
+  <text x="110" y="136" font-size="16" font-weight="bold" fill="#111827">Open AGENT</text>
+  <text x="60" y="180" font-size="13" fill="#374151">See the children:</text>
+  <text x="60" y="208" font-size="13" fill="#111827">LLM, TOOL, LLM, TOOL, LLM</text>
+  <text x="60" y="250" font-size="13" fill="#6B7280">Count the steps.</text>
+  <text x="60" y="272" font-size="13" fill="#6B7280">Spot extras or repeats.</text>
+  <text x="60" y="320" font-size="13" font-weight="bold" fill="#1D4ED8">Structure first.</text>
+
+  <rect x="360" y="90" width="280" height="300" rx="16" fill="#FEF2F2" stroke="#EF4444" stroke-width="2.5"/>
+  <circle cx="400" cy="130" r="18" fill="#EF4444"/>
+  <text x="400" y="136" text-anchor="middle" font-size="14" font-weight="bold" fill="#FFFFFF">2</text>
+  <text x="430" y="136" font-size="16" font-weight="bold" fill="#111827">Check TOOL</text>
+  <text x="380" y="180" font-size="13" fill="#374151">calculator span shows:</text>
+  <rect x="380" y="200" width="240" height="70" rx="10" fill="#FFFFFF" stroke="#FECACA" stroke-width="2"/>
+  <text x="500" y="228" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#B91C1C">in:  250 * 0.15</text>
+  <text x="500" y="252" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#B91C1C">out: 1037.5   &lt;-- bug</text>
+  <text x="380" y="304" font-size="13" fill="#6B7280">Args fine. Return wrong.</text>
+  <text x="380" y="340" font-size="13" font-weight="bold" fill="#B91C1C">Tool is the culprit.</text>
+
+  <rect x="680" y="90" width="280" height="300" rx="16" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/>
+  <circle cx="720" cy="130" r="18" fill="#10B981"/>
+  <text x="720" y="136" text-anchor="middle" font-size="14" font-weight="bold" fill="#FFFFFF">3</text>
+  <text x="750" y="136" font-size="16" font-weight="bold" fill="#111827">Fix + re-run</text>
+  <text x="700" y="180" font-size="13" fill="#374151">Remove the +1000 bug.</text>
+  <text x="700" y="208" font-size="13" fill="#374151">Run again. New trace:</text>
+  <rect x="700" y="230" width="240" height="70" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="820" y="258" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#047857">in:  250 * 0.15</text>
+  <text x="820" y="282" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#047857">out: 37.5</text>
+  <text x="700" y="340" font-size="13" font-weight="bold" fill="#047857">Answer correct.</text>
+
+  <text x="500" y="440" text-anchor="middle" font-size="14" fill="#374151">The LLM trusted the tool (Video 06). The trace made that obvious.</text>
+  <text x="500" y="474" text-anchor="middle" font-size="17" font-weight="bold" fill="#111827">Find the bad span. Fix the code. Confirm in the next trace.</text>
+</svg>

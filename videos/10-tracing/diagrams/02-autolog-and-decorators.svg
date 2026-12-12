@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1000" height="480" fill="#FFFFFF"/>
+  <text x="500" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#111827">autolog + @mlflow.trace</text>
+  <text x="500" y="58" text-anchor="middle" font-size="14" fill="#6B7280">Two switches. Full visibility.</text>
+
+  <!-- Card 1 -->
+  <rect x="40" y="90" width="440" height="280" rx="18" fill="#FFF1EE" stroke="#FF3621" stroke-width="3"/>
+  <text x="260" y="130" text-anchor="middle" font-size="18" font-weight="bold" fill="#111827">1. Autolog the client</text>
+  <rect x="70" y="156" width="380" height="70" rx="10" fill="#FFFFFF" stroke="#FECACA" stroke-width="2"/>
+  <text x="260" y="186" text-anchor="middle" font-size="14" font-family="Menlo, Consolas, monospace" fill="#9F1239">mlflow.openai.autolog()</text>
+  <text x="260" y="208" text-anchor="middle" font-size="12" fill="#6B7280">one line</text>
+  <text x="70" y="260" font-size="14" fill="#374151">Creates an LLM span for every</text>
+  <text x="70" y="282" font-size="14" fill="#374151">chat.completions.create call.</text>
+  <text x="70" y="316" font-size="13" fill="#6B7280">You do not wrap each call by hand.</text>
+  <text x="70" y="346" font-size="13" font-weight="bold" fill="#111827">Covers: the model</text>
+
+  <!-- Card 2 -->
+  <rect x="520" y="90" width="440" height="280" rx="18" fill="#ECFDF5" stroke="#10B981" stroke-width="3"/>
+  <text x="740" y="130" text-anchor="middle" font-size="18" font-weight="bold" fill="#111827">2. Decorate your code</text>
+  <rect x="550" y="156" width="380" height="90" rx="10" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <text x="740" y="186" text-anchor="middle" font-size="13" font-family="Menlo, Consolas, monospace" fill="#065F46">@mlflow.trace(span_type="TOOL")</text>
+  <text x="740" y="210" text-anchor="middle" font-size="13" font-family="Menlo, Consolas, monospace" fill="#065F46">@mlflow.trace(span_type="AGENT")</text>
+  <text x="740" y="232" text-anchor="middle" font-size="12" fill="#6B7280">on tools + the loop</text>
+  <text x="550" y="280" font-size="14" fill="#374151">Creates TOOL and AGENT spans</text>
+  <text x="550" y="302" font-size="14" fill="#374151">with args and return values.</text>
+  <text x="550" y="336" font-size="13" fill="#6B7280">Autolog cannot see your functions.</text>
+  <text x="550" y="346" font-size="13" font-weight="bold" fill="#111827"> </text>
+  <text x="550" y="356" font-size="13" font-weight="bold" fill="#111827">Covers: tools + the agent loop</text>
+
+  <text x="500" y="420" text-anchor="middle" font-size="15" fill="#374151">Autolog alone = model only. Decorators alone = no LLM detail.</text>
+  <text x="500" y="450" text-anchor="middle" font-size="17" font-weight="bold" fill="#111827">Use both for the full tree.</text>
+</svg>

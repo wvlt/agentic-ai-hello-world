@@ -49,4 +49,4 @@ MLflow tracing (Video 10). Real Unity Catalog data (Video 11). Full content-safe
 * Retries after a 429/timeout are the same idea on every model: wait, try again, give up after N attempts. Don't retry forever.
 
 ## Next
-Video 10 - Seeing inside the agent (coming soon)
+[Video 10 - Seeing inside the agent](../10-tracing/README.md)

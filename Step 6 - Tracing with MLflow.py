@@ -95,6 +95,8 @@ for span in trace.data.spans:
 # MAGIC
 # MAGIC **Key takeaway:** you can't improve what you can't see. Always trace agents.
 # MAGIC
+# MAGIC Prefer the paced version? See **[videos/10-tracing](videos/10-tracing/README.md)** in the video series.
+# MAGIC
 # MAGIC ## Where to go next
 # MAGIC * **Step 7 - Real data:** swap fake tools for SQL over Unity Catalog tables or UC functions as tools (read-only first!).
 # MAGIC * **Step 8 - Production:** rebuild with a framework (LangGraph / OpenAI Agents SDK), evaluate with MLflow, deploy with Mosaic AI Agent Framework.
