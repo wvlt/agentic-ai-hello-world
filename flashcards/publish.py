@@ -13,7 +13,9 @@ from __future__ import annotations
 
 import argparse
 import os
+import shutil
 import subprocess
+import tempfile
 from datetime import date, datetime
 from pathlib import Path
 
@@ -246,6 +248,10 @@ No build. Open the latest folder in [`days/`](days/) and read **`01-core.md`**. 
 Any other file in that folder is an extra drill on the **same** lesson (another example, a failure, a check-yourself). Each drill has its own diagram. They are not the next lesson. The path moves forward one chunk per calendar day.
 
 The course repo generates these cards. This repo only stores them. The daily job publishes the next day's markdown and diagram SVG together at 08:00 Asia/Singapore.
+
+## On your phone
+
+The morning picture is always [today.png](today.png). That address does not change. On an iPhone, make a Shortcut that runs at 8:15am, gets that image, and saves it to a Photos album named Flashcards. Turn off Ask Before Running. After that, the new card is in Photos and you do not open GitHub.
 """
 
 READER_WORKFLOW = """name: Daily flashcards
@@ -276,6 +282,9 @@ jobs:
           path: course
           persist-credentials: false
 
+      - name: Install SVG renderer
+        run: sudo apt-get update && sudo apt-get install -y librsvg2-bin
+
       - name: Publish today's lesson and diagram SVG
         working-directory: dest
         env:
@@ -298,17 +307,17 @@ def ensure_reader_files(dest: Path) -> None:
     workflow = dest / ".github" / "workflows" / "daily-flashcards.yml"
     readme_existed = readme.exists()
     changed: list[str] = []
-    if not readme_existed or "01-core.svg" not in readme.read_text(encoding="utf-8"):
+    if not readme_existed or "today.png" not in readme.read_text(encoding="utf-8"):
         readme.write_text(READER_README, encoding="utf-8")
         changed.append("README.md")
-    if not workflow.exists() or "diagram SVG" not in workflow.read_text(encoding="utf-8"):
+    if not workflow.exists() or "librsvg" not in workflow.read_text(encoding="utf-8"):
         workflow.parent.mkdir(parents=True, exist_ok=True)
         workflow.write_text(READER_WORKFLOW, encoding="utf-8")
         changed.append(".github/workflows/daily-flashcards.yml")
     if not changed:
         return
     message = (
-        "Point each daily card at its diagram"
+        "Add a fixed phone image for each morning"
         if readme_existed
         else "Add a pointer for how to read the daily cards"
     )
@@ -360,6 +369,45 @@ Read the diagram first, then the note. {extra}
 """
 
 
+def write_today_png(svg_path: Path, png_path: Path) -> bool:
+    """Render the core diagram to a phone-sized PNG at a stable path."""
+    png_path.parent.mkdir(parents=True, exist_ok=True)
+    if shutil.which("rsvg-convert"):
+        subprocess.check_call(
+            ["rsvg-convert", "-w", "1920", str(svg_path), "-o", str(png_path)],
+            timeout=60,
+        )
+        return png_path.exists()
+    chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    if not Path(chrome).exists():
+        found = shutil.which("google-chrome") or shutil.which("chromium") or ""
+        chrome = found
+    if not chrome:
+        print("warning: no SVG renderer, skipped today.png")
+        return False
+    html_path = Path(tempfile.gettempdir()) / "flashcard-shot.html"
+    html_path.write_text(
+        "<!DOCTYPE html><html><head><meta charset='utf-8'>"
+        "<style>html,body{margin:0;background:#fff}img{display:block;width:960px;height:560px}</style>"
+        f"</head><body><img src='{svg_path.resolve().as_uri()}'></body></html>",
+        encoding="utf-8",
+    )
+    subprocess.check_call(
+        [
+            chrome,
+            "--headless",
+            "--disable-gpu",
+            "--hide-scrollbars",
+            "--force-device-scale-factor=2",
+            "--window-size=960,560",
+            f"--screenshot={png_path}",
+            html_path.as_uri(),
+        ],
+        timeout=60,
+    )
+    return png_path.exists()
+
+
 def _write_pair(dest: Path, folder: Path, chunk: dict, mode: str, path_no: int, index: int, total: int, slug: str, angle: str, body: str) -> list[str]:
     name = _card_name(index, slug)
     image = name[:-3] + ".svg"
@@ -394,6 +442,11 @@ def publish(dest: Path, on: date) -> int:
     backfill = core_md.exists()
     already = backfill and core_svg.exists() and "01-core.svg" in core_md.read_text(encoding="utf-8")
     if already:
+        png = dest / "today.png"
+        if not png.exists() and write_today_png(core_svg, png):
+            commit(dest, ["today.png"], f"Day {on.isoformat()} · phone image")
+            print("committed phone image")
+            return 1
         print(f"{on} already published")
         return 0
 
@@ -412,6 +465,9 @@ def publish(dest: Path, on: date) -> int:
             today = dest / "TODAY.md"
             today.write_text(_today_text(on, chunk, label, path_no, total), encoding="utf-8")
             rels.append("TODAY.md")
+            png = dest / "today.png"
+            if write_today_png(folder / "01-core.svg", png):
+                rels.append("today.png")
         commit(dest, rels, message)
         print("committed", message)
         written += 1

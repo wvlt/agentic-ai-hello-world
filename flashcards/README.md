@@ -6,4 +6,4 @@ One calendar day advances **one** lesson in `curriculum.py`. `SCHEDULE` decides 
 
 After the last lesson, later days are labeled **review** and walk the same path again from the start.
 
-The flashcard repo runs `.github/workflows/daily-flashcards.yml` at 08:00 Asia/Singapore. It checks out this repo and runs `publish.py`, which writes each card's markdown and diagram SVG in the same commit. Commits are authored as `wvlt <amir.charkhi@outlook.com>` so they show on the GitHub contribution graph.
+The flashcard repo runs `.github/workflows/daily-flashcards.yml` at 08:00 Asia/Singapore. It checks out this repo and runs `publish.py`, which writes each card's markdown and diagram SVG in the same commit, plus a stable `today.png` for a phone Shortcut. Commits are authored as `wvlt <amir.charkhi@outlook.com>` so they show on the GitHub contribution graph.
