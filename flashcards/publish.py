@@ -337,6 +337,13 @@ def _card_name(index: int, slug: str) -> str:
 
 
 def _today_text(on: date, chunk: dict, label: str, path_no: int, total: int) -> str:
+    if total == 1:
+        extra = "No extra drills today. Tomorrow moves to the next chunk."
+    else:
+        extra = (
+            f"Extra files in `days/{on.isoformat()}/` are more ways to look at this same lesson "
+            f"({total - 1} drills), each with its own diagram. Tomorrow moves to the next chunk."
+        )
     return f"""# Today ({on.isoformat()})
 
 **{label.title()}** · lesson {path_no} of {len(CURRICULUM)}
@@ -349,7 +356,7 @@ Video {chunk['video']} - {chunk['video_title']}
 
 {chunk['sentence']}
 
-Read the diagram first, then the note. Extra files in `days/{on.isoformat()}/` are more ways to look at this same lesson ({total - 1} drills), each with its own diagram. Tomorrow moves to the next chunk.
+Read the diagram first, then the note. {extra}
 """
 
 
