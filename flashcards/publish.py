@@ -16,7 +16,7 @@ import os
 import shutil
 import subprocess
 import tempfile
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from curriculum import CURRICULUM, SCHEDULE, START
@@ -247,20 +247,29 @@ No build. Open the latest folder in [`days/`](days/) and read **`01-core.md`**. 
 
 Any other file in that folder is an extra drill on the **same** lesson (another example, a failure, a check-yourself). Each drill has its own diagram. They are not the next lesson. The path moves forward one chunk per calendar day.
 
-The course repo generates these cards. This repo only stores them. The daily job publishes the next day's markdown and diagram SVG together at 08:00 Asia/Singapore.
+The course repo generates these cards. This repo only stores them. The daily job publishes the next day's markdown and diagram at 7:47, 9:17, and 12:17 Asia/Singapore. A run that starts late still fills any day it missed.
 
 ## On your phone
 
-The morning picture is always [today.png](today.png). That address does not change. On an iPhone, make a Shortcut that runs at 8:15am, gets that image, and saves it to a Photos album named Flashcards. Turn off Ask Before Running. After that, the new card is in Photos and you do not open GitHub.
+The morning picture is always [today.png](today.png). That address does not change. On an iPhone, make a Shortcut that runs at 9:30am, gets that image, and saves it to a Photos album named Flashcards. Turn off Ask Before Running. 9:30 is after the backup run, so a delayed 7:47am job still makes the picture.
 """
 
 READER_WORKFLOW = """name: Daily flashcards
 
 on:
   schedule:
-    # 08:00 in Asia/Singapore (UTC+8)
-    - cron: "0 0 * * *"
+    # Minute 47 and 17, not :00. GitHub drops the top of the hour, and midnight UTC is the busiest minute on the service.
+    - cron: "47 7 * * *"
+      timezone: Asia/Singapore
+    - cron: "17 9 * * *"
+      timezone: Asia/Singapore
+    - cron: "17 12 * * *"
+      timezone: Asia/Singapore
   workflow_dispatch:
+
+concurrency:
+  group: daily-flashcards
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -307,20 +316,23 @@ def ensure_reader_files(dest: Path) -> None:
     workflow = dest / ".github" / "workflows" / "daily-flashcards.yml"
     readme_existed = readme.exists()
     changed: list[str] = []
-    if not readme_existed or "today.png" not in readme.read_text(encoding="utf-8"):
+    readme_text = readme.read_text(encoding="utf-8") if readme_existed else ""
+    if "7:47" not in readme_text:
         readme.write_text(READER_README, encoding="utf-8")
         changed.append("README.md")
-    if not workflow.exists() or "librsvg" not in workflow.read_text(encoding="utf-8"):
+    workflow_text = workflow.read_text(encoding="utf-8") if workflow.exists() else ""
+    if "Asia/Singapore" not in workflow_text or "librsvg" not in workflow_text:
         workflow.parent.mkdir(parents=True, exist_ok=True)
         workflow.write_text(READER_WORKFLOW, encoding="utf-8")
         changed.append(".github/workflows/daily-flashcards.yml")
     if not changed:
         return
-    message = (
-        "Add a fixed phone image for each morning"
-        if readme_existed
-        else "Add a pointer for how to read the daily cards"
-    )
+    if not readme_existed:
+        message = "Add a pointer for how to read the daily cards"
+    elif any(path.endswith(".yml") for path in changed):
+        message = "Run the daily cards off the crowded top of the hour"
+    else:
+        message = "Add a fixed phone image for each morning"
     commit(dest, changed, message)
 
 
@@ -480,8 +492,14 @@ def main() -> None:
     parser.add_argument("--date", default="", help="YYYY-MM-DD (default: today)")
     args = parser.parse_args()
     on = datetime.strptime(args.date, "%Y-%m-%d").date() if args.date else date.today()
-    n = publish(args.dest.resolve(), on)
-    print(f"published {n} card(s) for {on}")
+    dest = args.dest.resolve()
+    # A late or dropped morning run still fills every missing day up to today.
+    total = 0
+    day = START
+    while day <= on:
+        total += publish(dest, day)
+        day += timedelta(days=1)
+    print(f"published {total} card(s) through {on.isoformat()}")
 
 
 if __name__ == "__main__":
